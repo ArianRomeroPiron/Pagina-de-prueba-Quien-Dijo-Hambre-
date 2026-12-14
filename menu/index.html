@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quien dijo Hambre · Menú</title>
+  <meta name="description" content="Comida rápida y parrillada en Los Mameyes, Santo Domingo Este. Pide por WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d81f26'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="menu.css?v=3">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#platos">Quien dijo <b>Hambre</b></a>
+    <nav><a href="#mas">Más del menú</a><a href="#jueves">Jueves</a><a href="#eventos">Eventos</a></nav>
+    <button type="button" class="pill oscura" id="abrirPedido">Mi pedido <span id="cuenta">0</span></button>
+  </header>
+
+  <main>
+    <section class="platos" id="platos" aria-label="Los platos en 3D">
+      <div class="escena" id="escena">
+        <p class="cargando" id="cargando" role="status">Preparando los platos…</p>
+        <p class="palabra" id="palabra" aria-hidden="true"></p>
+        <canvas id="lienzo" role="img" aria-label="Plato en tres dimensiones"></canvas>
+
+        <div class="info" id="info" aria-live="polite">
+          <h1 id="nombre"></h1>
+          <p id="frase"></p>
+          <div class="acciones">
+            <button type="button" class="pill oscura" id="explorar">Ver capa por capa</button>
+            <button type="button" class="pill" id="sumar">Añadir al pedido</button>
+          </div>
+        </div>
+        <div class="puntos" id="puntos" role="group" aria-label="Elegir plato"></div>
+        <p class="pista" aria-hidden="true">Desliza para cambiar de plato</p>
+
+        <div class="rotulos" id="rotulos"></div>
+        <div class="detalle" id="detalle">
+          <h2 id="capaNombre"></h2>
+          <p id="capaDetalle"></p>
+          <div class="acciones">
+            <button type="button" class="pill oscura" id="anterior" aria-label="Capa anterior">↑</button>
+            <button type="button" class="pill oscura" id="siguiente" aria-label="Capa siguiente">↓</button>
+            <button type="button" class="pill" id="cerrar">Volver al menú</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hoja" id="mas" aria-labelledby="t-mas">
+      <h2 id="t-mas">También sale de la cocina</h2>
+      <ul id="lista"></ul>
+    </section>
+
+    <section class="hoja" id="jueves" aria-labelledby="t-jueves">
+      <div class="tarjeta roja">
+        <h2 id="t-jueves">Jueves de hamburguesa</h2>
+        <p>Por la compra de 2 hamburguesas de cualquier tipo, te llevas 1 huérfana gratis.</p>
+        <button type="button" class="pill" id="pedirJueves">Pedir 2 hamburguesas</button>
+      </div>
+    </section>
+
+    <section class="hoja dos" id="eventos">
+      <div class="tarjeta oscura">
+        <h2>Parrillada para tus eventos</h2>
+        <p>Chef Henrry Jiménez: desde comidas personales hasta grandes celebraciones.</p>
+        <a class="pill" href="https://wa.me/18094494585?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20parrillada%20para%20un%20evento." target="_blank" rel="noopener">Consultar para un evento</a>
+      </div>
+      <div class="tarjeta miel">
+        <h2>Miel de abeja</h2>
+        <p>Del panal a tu hogar, de manos expertas.</p>
+        <button type="button" class="pill oscura" data-sumar="Miel de abeja">Añadir al pedido</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="cierre">¿Quién dijo hambre?</p>
+    <p>Calle 2da., local 3, Los Mameyes, Santo Domingo Este · Miércoles a domingo desde las 7 p. m.</p>
+    <p><a href="tel:+18094494585">809-449-4585</a> · <a href="https://www.instagram.com/quien_dijo_hambre/" target="_blank" rel="noopener">@quien_dijo_hambre</a></p>
+    <p class="nota">Muestra de diseño. Las imágenes son modelos 3D ilustrativos; los ingredientes deben confirmarse con la cocina.</p>
+  </footer>
+
+  <dialog id="pedido" aria-labelledby="t-pedido">
+    <form method="dialog"><button class="equis" aria-label="Cerrar">✕</button></form>
+    <h2 id="t-pedido">Mi pedido</h2>
+    <ul id="lineas"></ul>
+    <p id="vacio">Todavía no has añadido nada.</p>
+    <p class="suave">El precio se confirma por WhatsApp.</p>
+    <button type="button" class="pill oscura" id="enviar">Enviar por WhatsApp</button>
+  </dialog>
+
+  <button type="button" class="pill oscura" id="flotante" hidden><span>Ver mi pedido (<b></b>)</span></button>
+  <p id="aviso" role="status"></p>
+  <script type="module" src="menu.js?v=3"></script>
+</body>
+</html>
